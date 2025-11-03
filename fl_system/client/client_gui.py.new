@@ -1,0 +1,21 @@
+    def send_message(self, message, timeout=None):
+        """Send a message to the server with optional timeout.
+        
+        Args:
+            message: The message to send
+            timeout: Optional timeout in seconds
+            
+        Returns:
+            bool: True if message was sent successfully, False otherwise
+        """
+        try:
+            if not self.connected or not self.socket:
+                self.logger.warning("Cannot send message - not connected")
+                return False
+                
+            with self.socket_lock:
+                return self.protocol.send_message(self.socket, message)
+                
+        except Exception as e:
+            self.logger.error(f"Error sending message: {str(e)}")
+            return False

@@ -1,0 +1,9 @@
+tensorflow>=2.8.0
+numpy>=1.19.2
+pandas>=1.2.4
+scikit-learn>=0.24.2
+tk>=0.1.0
+cryptography>=3.4.7
+tqdm>=4.65.0
+h5py>=3.1.0
+pycryptodomex>=3.10.1
